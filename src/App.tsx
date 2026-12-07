@@ -6,16 +6,21 @@ import {
 } from 'lucide-react'
 
 const photo = (id: string, width = 1000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`
+const clinicPhotos = {
+  dentistWoman: '/images/dentist-woman-treatment.webp',
+  clinicInterior: '/images/dental-clinic-interior.webp',
+  dentistMan: '/images/dentist-man-treatment.webp',
+}
 
 const services = [
   { title: 'General Dentistry', text: 'Thoughtful preventive care to keep your smile healthy at every stage.', image: 'photo-1606811971618-4486d14f3f99', tag: 'Everyday care' },
   { title: 'Cosmetic Dentistry', text: 'Subtle, beautiful enhancements designed around your natural features.', image: 'photo-1609840114035-3c981b782dfe', tag: 'Confidence, refined' },
   { title: 'Teeth Whitening', text: 'A brighter smile with professional treatments tailored to you.', image: 'photo-1606811841689-23dfddce3e95', tag: 'A brighter you' },
-  { title: 'Dental Implants', text: 'Long-lasting, natural-looking solutions that feel like your own teeth.', image: 'photo-1606811971618-4486d14f3f99', tag: 'Restore your smile' },
-  { title: 'Orthodontics', text: 'Modern alignment options for a smile that feels as good as it looks.', image: 'photo-1606811971618-4486d14f3f99', tag: 'Beautifully aligned' },
-  { title: 'Professional Cleaning', text: 'A fresh, healthy feeling with gentle, detailed hygiene care.', image: 'photo-1609840114035-3c981b782dfe', tag: 'Feel refreshed' },
-  { title: 'Porcelain Veneers', text: 'Carefully crafted details for a naturally harmonious smile.', image: 'photo-1606811841689-23dfddce3e95', tag: 'The finishing touch' },
-  { title: 'Root Canal Treatment', text: 'Comfort-focused treatment to protect your natural tooth.', image: 'photo-1606811971618-4486d14f3f99', tag: 'Save your tooth' },
+  { title: 'Dental Implants', text: 'Long-lasting, natural-looking solutions that feel like your own teeth.', image: 'photo-1629909613654-28e377c37b09', tag: 'Restore your smile' },
+  { title: 'Orthodontics', text: 'Modern alignment options for a smile that feels as good as it looks.', image: 'photo-1600607687939-ce8a6c25118c', tag: 'Beautifully aligned' },
+  { title: 'Professional Cleaning', text: 'A fresh, healthy feeling with gentle, detailed hygiene care.', image: 'photo-1600566753086-00f18fb6b3ea', tag: 'Feel refreshed' },
+  { title: 'Porcelain Veneers', text: 'Carefully crafted details for a naturally harmonious smile.', image: 'photo-1600585154340-be6161a56a0c', tag: 'The finishing touch' },
+  { title: 'Root Canal Treatment', text: 'Comfort-focused treatment to protect your natural tooth.', image: 'photo-1600607687920-4e2a09cf159d', tag: 'Save your tooth' },
 ]
 const doctors = [
   { name: 'Dr. Amelia Hart', role: 'Cosmetic Dentist', years: '12 years experience', image: 'photo-1559839734-2b71ea197ec2', bio: 'Known for her thoughtful eye for detail and naturally beautiful smile transformations.' },
@@ -25,7 +30,7 @@ const doctors = [
 ]
 const gallery = [
   { label: 'Whitening', image: 'photo-1606811841689-23dfddce3e95' },
-  { label: 'Smile makeover', image: 'photo-1606811971618-4486d14f3f99' },
+  { label: 'Smile makeover', image: 'photo-1559650656-5d1d361ad10e' },
   { label: 'Veneers', image: 'photo-1609840114035-3c981b782dfe' },
   { label: 'Orthodontics', image: 'photo-1606811971618-4486d14f3f99' },
 ]
@@ -84,7 +89,7 @@ function App() {
             <div className="hero-proof"><div className="avatar-stack"><img src={photo('photo-1534528741775-53994a69daeb',100)} /><img src={photo('photo-1500648767791-00dcc994a43e',100)}/><img src={photo('photo-1531123897727-8f129e1688ce',100)}/></div><div><div className="stars">★★★★★ <b>4.9/5</b></div><small>Loved by 1,200+ happy patients</small></div></div>
           </div>
           <div className="hero-visual reveal">
-            <div className="hero-image"><img src={photo('photo-1629909613654-28e377c37b09',1300)} alt="Dentist caring for a patient in a modern dental clinic"/></div>
+            <div className="hero-image"><img src={clinicPhotos.dentistWoman} alt="Dentist treating a patient in a bright dental clinic"/></div>
             <div className="floating-note"><span className="note-icon"><ShieldCheck size={20}/></span><div><b>Care you can trust</b><small>Gentle. Personal. Exceptional.</small></div></div>
             <div className="image-caption"><span>01 / 04</span><span>SMILES MADE WITH CARE</span></div>
           </div>
@@ -96,7 +101,7 @@ function App() {
 
       <section className="section about-section" id="about">
         <div className="container about-grid">
-          <div className="about-visual reveal"><img className="about-main" src={photo('photo-1606811971618-4486d14f3f99',1100)} alt="Bright, contemporary dental clinic interior"/><div className="about-stamp"><span>YOUR SMILE</span><Smile size={28}/><span>OUR PASSION</span></div><div className="about-small"><img src={photo('photo-1629909613654-28e377c37b09',500)} alt="Modern dental treatment room"/></div></div>
+          <div className="about-visual reveal"><img className="about-main" src={clinicPhotos.clinicInterior} alt="Bright, contemporary dental treatment room"/><div className="about-stamp"><span>YOUR SMILE</span><Smile size={28}/><span>OUR PASSION</span></div><div className="about-small"><img src={clinicPhotos.dentistMan} alt="Dentist providing attentive patient care"/></div></div>
           <div className="about-copy reveal"><div className="eyebrow"><span/> GET TO KNOW US</div><h2>More than dentistry.<br/><em>A better experience.</em></h2><p className="lead">At DENTALIA, we believe great dental care begins with listening. We bring together clinical excellence, thoughtful technology and a genuinely personal touch.</p><div className="benefit-list"><div><span><HeartHandshake size={20}/></span><div><b>Care that feels personal</b><small>We take time to understand you, your needs and your goals.</small></div></div><div><span><Microscope size={20}/></span><div><b>Technology with purpose</b><small>Modern tools help us make your care precise and comfortable.</small></div></div><div><span><Sparkles size={20}/></span><div><b>People who love what they do</b><small>A welcoming team dedicated to your healthiest smile.</small></div></div></div><a className="text-link" href="#team">Meet your care team <ArrowRight size={17}/></a></div>
         </div>
       </section>
@@ -108,7 +113,7 @@ function App() {
       </section>
 
       <section className="why-section">
-        <div className="container why-grid"><div className="why-photo reveal"><img src={photo('photo-1629909613654-28e377c37b09',1200)} alt="Dental professional in a bright modern clinic"/><div className="photo-label"><span>THE DENTALIA DIFFERENCE</span><b>Thoughtful care.<br/>Beautiful outcomes.</b></div></div><div className="why-copy reveal"><div className="eyebrow"><span/> WHY DENTALIA</div><h2>Feel good about<br/><em>your dental care.</em></h2><p>We’ve reimagined the dental visit around what matters most: you. Every detail is designed to make your experience easier, calmer and more rewarding.</p><div className="why-points"><div><span><Microscope/></span><div><b>Modern equipment</b><small>Precision-led technology for confident care.</small></div></div><div><span><Star/></span><div><b>Experienced specialists</b><small>A skilled team with a shared standard of excellence.</small></div></div><div><span><HeartHandshake/></span><div><b>Comfort comes first</b><small>A warm environment and a gentle approach.</small></div></div><div><span><Check/></span><div><b>Plans made for you</b><small>Clear options, honest advice and no surprises.</small></div></div></div><button className="btn btn-primary" onClick={book}>Let’s talk about your smile <ArrowUpRight size={18}/></button></div></div>
+        <div className="container why-grid"><div className="why-photo reveal"><img src={clinicPhotos.dentistMan} alt="Dentist treating a patient in a modern clinic"/><div className="photo-label"><span>THE DENTALIA DIFFERENCE</span><b>Thoughtful care.<br/>Beautiful outcomes.</b></div></div><div className="why-copy reveal"><div className="eyebrow"><span/> WHY DENTALIA</div><h2>Feel good about<br/><em>your dental care.</em></h2><p>We’ve reimagined the dental visit around what matters most: you. Every detail is designed to make your experience easier, calmer and more rewarding.</p><div className="why-points"><div><span><Microscope/></span><div><b>Modern equipment</b><small>Precision-led technology for confident care.</small></div></div><div><span><Star/></span><div><b>Experienced specialists</b><small>A skilled team with a shared standard of excellence.</small></div></div><div><span><HeartHandshake/></span><div><b>Comfort comes first</b><small>A warm environment and a gentle approach.</small></div></div><div><span><Check/></span><div><b>Plans made for you</b><small>Clear options, honest advice and no surprises.</small></div></div></div><button className="btn btn-primary" onClick={book}>Let’s talk about your smile <ArrowUpRight size={18}/></button></div></div>
       </section>
 
       <section className="section team-section" id="our-team"><div className="container"><div className="section-heading reveal"><div><div className="eyebrow"><span/> THE PEOPLE BEHIND YOUR SMILE</div><h2>Meet your <em>dental family.</em></h2></div><p>Good dentistry is personal. Get to know the experienced, friendly people who’ll be looking after you.</p></div><div className="team-grid">{doctors.map((d,i)=><article className="doctor-card reveal" key={d.name}><div className="doctor-image"><img src={photo(d.image,700)} alt={d.name}/><span>0{i+1}</span></div><div className="doctor-info"><div><h3>{d.name}</h3><small>{d.role}</small></div><span className="experience">{d.years}</span><p>{d.bio}</p></div></article>)}</div></div></section>
