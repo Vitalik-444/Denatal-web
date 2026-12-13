@@ -1,0 +1,8 @@
+import { useState } from 'react'
+import { ArrowRight, Plus, X } from 'lucide-react'
+export default function FaqSection() {
+  const [activeFaq, setActiveFaq] = useState<number | null>(0)
+  return (
+<section className="faq-section"><div className="container faq-grid"><div className="reveal"><div className="eyebrow"><span/> A FEW THINGS YOU MAY WONDER</div><h2>Good to <em>know.</em></h2><p>New to DENTALIA? Here are a few answers to help you feel prepared.</p><a className="text-link" href="mailto:hello@dentalia.com">Still have a question? Get in touch <ArrowRight size={16}/></a></div><div className="faq-list reveal">{[{q:'What should I expect at my first visit?',a:'Your first appointment is all about getting to know you. We’ll discuss your dental history and goals, carry out an examination, and talk through any recommendations together.'},{q:'Do you offer payment options?',a:'We’ll explain your treatment fees clearly before you begin and discuss available payment options with you. Please contact our team for details.'},{q:'How often should I visit the dentist?',a:'For many people, a check-up every six months is a good starting point. Your dentist will recommend a schedule based on your individual oral health needs.'},{q:'Can I book an appointment online?',a:'Absolutely. Complete the appointment request form above and our team will contact you to confirm a suitable date and time.'}].map((f,i)=><div className={`faq-item ${activeFaq===i?'active':''}`} key={f.q}><button onClick={()=>setActiveFaq(activeFaq===i?null:i)}><b>{f.q}</b><span>{activeFaq===i?<X size={17}/>:<Plus size={18}/>}</span></button>{activeFaq===i&&<p>{f.a}</p>}</div>)}</div></div></section>
+  )
+}

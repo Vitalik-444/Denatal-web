@@ -1,0 +1,4 @@
+import { doctors, photo } from '../../data/siteData'
+export default function TeamSection() { return (
+<section className="section team-section" id="our-team"><div className="container"><div className="section-heading reveal"><div><div className="eyebrow"><span/> THE PEOPLE BEHIND YOUR SMILE</div><h2>Meet your <em>dental family.</em></h2></div><p>Good dentistry is personal. Get to know the experienced, friendly people who’ll be looking after you.</p></div><div className="team-grid">{doctors.map((d,i)=><article className="doctor-card reveal" key={d.name}><div className="doctor-image"><img src={photo(d.image,700)} alt={d.name}/><span>0{i+1}</span></div><div className="doctor-info"><div><h3>{d.name}</h3><small>{d.role}</small></div><span className="experience">{d.years}</span><p>{d.bio}</p></div></article>)}</div></div></section>
+) }
